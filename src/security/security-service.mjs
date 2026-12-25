@@ -31,6 +31,7 @@ export function containsProhibitedSecret(text) {
 
 export class AppPinLock {
   constructor(initialState = {}) {
+    initialState = initialState || {};
     this.enabled = Boolean(initialState.enabled);
     this.salt = initialState.salt || 'ss_ui_lock_v2';
     this.pinHash = initialState.pinHash || null;

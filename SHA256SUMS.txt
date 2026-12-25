@@ -8,7 +8,7 @@ a7205f7c2b6e828edc30a92e076e68e5e5201e2a7467b821ea0156dfef5d30e0  ./docs/ARCHITE
 98bbdd9da19dd08fd2cd7f155fae7553ec7c5a3f38e733fd70f2861130d6cc25  ./docs/KNOWN_LIMITATIONS.md
 51da3f0853cddb810b19d058970b84eca5af47a5651ab34f3b1645515447556a  ./docs/OPEN_DEFECTS.md
 6281be47cac80de2a279a0c72896c881f9a1dfd7bc4554a3df5f6615c54e609c  ./docs/PHYSICAL_TESTING_GUIDE.md
-f2b93beb5e1f0b20ede44ea5b1b264af1d89b9a0da87f1053440e7190e0e53ea  ./docs/RAW_TEST_LOGS.txt
+4ede8eea52830820e189223c1ca079ebd687f86b279eeff533e7481987c2071c  ./docs/RAW_TEST_LOGS.txt
 a4c6a1ebb69ef64824436ef541e8e375cb318ddc0f56e5b930c3a3704009258a  ./docs/RELEASE_READINESS.md
 53f62c2aadfcf5f3b895f0e0996b9be8b7eaf11f8bee0ab6b2e627aa978b0152  ./docs/SECURITY_ASSESSMENT.md
 c5f3aa3bff886e3eac47a2bc515a1d21c1786f300a35dab7c9bfdb7658af4b9f  ./docs/SECURITY_REPORT.md
@@ -16,7 +16,7 @@ c5f3aa3bff886e3eac47a2bc515a1d21c1786f300a35dab7c9bfdb7658af4b9f  ./docs/SECURIT
 091ed73f2f514a18f08ec19e88d4448e33f2ab9e4a4bb37e07edd5bbadc230eb  ./manifest.webmanifest
 3da0e0e0bfc544d4f01442e3eadd9bb3406f3a8c128c4eb84dae16eaaa126fd1  ./package.json
 73f2939806dfa12f480c699ced8df23e3c444d142c288d58652be779ebfea92f  ./scripts/sync-www.mjs
-0db2617e82ba3ccd04cd5d800e097a352244403a908a9a093c68566afbf22fc2  ./service-worker.js
+2a1db21f0fd43efb6568c8fbfecb3e576d00ffdef40dacde237723fa1d5b76e3  ./service-worker.js
 4179585d0fed7ee613a54d9cb0104896b7cb38f3a660ec470b43cadbddda7f70  ./src/analytics/recurring-service.mjs
 27ae945a3a693a4dfd328279170313f4d08534d5c508cc6fa4623b2b7f6a7826  ./src/budgets/budget-service.mjs
 5d0b73228b370329454375db3cd14caa3ad320352edbc82fe4bc3b7808d3c46f  ./src/core/civil-date.mjs
@@ -30,7 +30,7 @@ fdc68112684099cd4d4043f50207e9fc63cc4308077bf523152963b156bbadad  ./src/import-e
 6b3c98fe8ebdbf27979d08e894c45cf4e686fc466940ebd6a1552594f112139e  ./src/intelligence/smart-engine.mjs
 560a36a93115329e7968cf6c4e65440a6be3dd16bc197e0c6c820211ec3ad431  ./src/localization/i18n.mjs
 c35d568c901e7e927ad649e0f05ad35bf4e4af8e2369b776d304f8eb21197c52  ./src/savings/savings-service.mjs
-0e749a8321ac84db29ce678b978ba2071ef1a208b765bfaeee2e8b11c72e5e1f  ./src/security/security-service.mjs
+c9e2b245fef21040cfd7badb35378a3dd889414aff8197c5b52737d89ceb5c55  ./src/security/security-service.mjs
 25478015858692aa10a9da3d8e578d93b70517fa51a1a9655d613e010332b41a  ./src/storage/backup-verify.mjs
 5a48717908a6ca5471eca272ba1dfc8a9b1623f09726af7f54b71974339d7f18  ./src/storage/indexeddb-store.mjs
 6b3081fa3bc9b44591e620c9d439249da002197f235168c4ac79145250877109  ./src/storage/lock-manager.mjs
@@ -47,10 +47,10 @@ c03588302966a0ed933a8f890d14b2a088688efa644c31c5f06e52764b97b260  ./tests/backup
 2f4e03965004c183ca9308ffe7156979c31d54b3b47b7bf98f6677eb4b400c2a  ./tests/import-export-roundtrip.test.mjs
 24b97dc65d2809251cfe81f6f408b64d805111a08c433328c4359e1b4b51f0d5  ./tests/integrity.test.mjs
 4f3ced7f3ac8dde29da4c6caeaa4e4c9b57f69b65594c1e563086c6d58f1605e  ./tests/intelligence-import.test.mjs
-9d88992ca746a8cf77dc3857c0f27630e0793a2d0ee3d70fc5075676549b22c5  ./tests/security-hardening.test.mjs
+0063a40634f0f0a486dc73b7d61376bee36165f679d79fe6d56f3aa53b1da261  ./tests/security-hardening.test.mjs
 9abefd2cd00fe94c4c17961e3a82f2d64b1680c2a0250661d8974d97b8239a61  ./tests/security-i18n.test.mjs
 2f4f68afb12fd5a240178be518c726f4662fcb01dfbd401de154155c662607e0  ./tests/storage-recovery.test.mjs
-462f483254871307391ccd73912c2a32a690cf9f8df4141e79343a1109b69efe  ./ui/app.js
+2ecdbc63a33ae46193b5b2a43850fb4788fc0a52e77a372346fa14e48d19bf22  ./ui/app.js
 231b96a203d6b90a71f78dddcdbaa6a62dd82e81f5aa9f846bbadebeb6b4c05b  ./ui/assets/icon.svg
 aed701b8ea58e55ce4dc7533c9d28999af62a15d917016be962ae7c070c9d293  ./ui/components/charts.mjs
 86a0e414b13e1cacc350f0f909bc10f77695b236a8364d1e2dcf63e2062c0f96  ./ui/styles/main.css

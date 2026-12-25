@@ -106,5 +106,7 @@ test('Destructive wipe persists lastWipedAt and ui/app.js never re-seeds demo da
   assert.ok(!wipeHandler.includes('seedIfEmpty'), 'confirm-wipe-now must NOT call seedIfEmpty() after wipe');
   assert.ok(wipeHandler.includes('initializeCleanWorkspace'), 'confirm-wipe-now must initialize a 0 UZS clean workspace');
   assert.ok(wipeHandler.includes("confirmToken: 'DELETE_ALL_DATA'"), 'confirm-wipe-now must pass explicit DELETE_ALL_DATA token to store.wipeAllData');
+  assert.ok(!appJs.includes('PinLockManager'), 'ui/app.js must never reference undefined PinLockManager (must use AppPinLock)');
+  assert.ok(wipeHandler.includes('new AppPinLock()'), 'confirm-wipe-now must reset PIN lock via imported AppPinLock');
   assert.ok(appJs.includes("get('meta', 'lastWipedAt')"), 'seedIfEmpty must respect lastWipedAt so demo data does not return on restart');
 });

@@ -8,7 +8,7 @@
  * - Cleans stale cache versions on activate and notifies clients of updates.
  */
 
-const CACHE_VERSION = '2.1.0';
+const CACHE_VERSION = '3.3.0';
 const CACHE_NAME = `smart-spend-offline-v${CACHE_VERSION}`;
 
 const APP_SHELL_ASSETS = [
@@ -93,22 +93,22 @@ self.addEventListener('fetch', (event) => {
   if (!isSafeCacheableRequest(event.request)) return;
 
   event.respondWith(
-    caches.match(event.request, { ignoreSearch: false }).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request)
-        .then((response) => {
-          if (isSafeCacheableResponse(response)) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          }
-          return response;
-        })
-        .catch(() => {
+    fetch(event.request)
+      .then((response) => {
+        if (isSafeCacheableResponse(response)) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return response;
+      })
+      .catch(() =>
+        caches.match(event.request, { ignoreSearch: false }).then((cached) => {
+          if (cached) return cached;
           if (event.request.mode === 'navigate') {
             return caches.match('./index.html');
           }
           return new Response('Offline resource unavailable', { status: 503, statusText: 'Offline' });
-        });
-    })
+        })
+      )
   );
 });

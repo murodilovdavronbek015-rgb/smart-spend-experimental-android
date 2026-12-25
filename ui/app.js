@@ -871,7 +871,7 @@ function render() {
       <aside class="sidebar">
         <div class="brand-row">
           <div class="brand-mark">S</div>
-          <div><div class="brand-title">SMART SPEND</div><div class="brand-sub">Build 3 • Offline</div></div>
+          <div><div class="brand-title">SMART SPEND</div><div class="brand-sub">Build 3.3 • Offline</div></div>
         </div>
         <button class="btn ${state.activeTab === 'dashboard' ? 'btn-primary' : ''}" data-nav="dashboard">🏠 ${escapeHtml(t(lang, 'navHome'))}</button>
         <button class="btn ${state.activeTab === 'transactions' ? 'btn-primary' : ''}" data-nav="transactions">🧾 ${escapeHtml(t(lang, 'navTx'))}</button>
@@ -930,7 +930,7 @@ document.addEventListener('click', async (e) => {
     } else if (action === 'confirm-wipe-now') {
       await store.wipeAllData({ confirmToken: 'DELETE_ALL_DATA' });
       state.prefs = saveUiPrefs({ activeAccountId: 'acc_personal', pinState: null });
-      state.pinLock = new PinLockManager(null);
+      state.pinLock = new AppPinLock();
       state.importDraft = null;
       state.modal = null;
       state.activeTab = 'dashboard';
@@ -1138,7 +1138,19 @@ document.addEventListener('change', async (e) => {
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+    const isCapacitorNative = Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+    if (isCapacitorNative) {
+      navigator.serviceWorker.getRegistrations()
+        .then((regs) => Promise.all(regs.map((r) => r.unregister())))
+        .catch(() => {});
+      if ('caches' in window) {
+        caches.keys()
+          .then((keys) => Promise.all(keys.filter((k) => k.startsWith('smart-spend-')).map((k) => caches.delete(k))))
+          .catch(() => {});
+      }
+    } else {
+      navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+    }
   });
 }
 
