@@ -827,12 +827,14 @@ function renderModal() {
     `;
   } else if (kind === 'wipe_confirm') {
     body = `
-      <form id="wipe-confirm-form" class="stack-sm">
-        <h3 class="text-lg m-0 text-err">Barcha ma'lumotlarni tozalash (Sbros)</h3>
-        <p class="text-xs text-muted m-0">Barcha hamyonlar, tranzaksiyalar, qarzlar, jamg'arma va PIN o'chirilib, ilova 0 UZS toza holatga o'tadi. Tasdiqlash uchun <code>DELETE_ALL_DATA</code> deb yozing.</p>
-        <input class="input" name="confirmToken" placeholder="DELETE_ALL_DATA" autocomplete="off" autocapitalize="characters" spellcheck="false" required />
-        <div class="row-end"><button type="button" class="btn" data-action="close-modal">Bekor</button><button type="submit" class="btn btn-danger">Tozalash</button></div>
-      </form>
+      <div class="stack-md">
+        <h3 class="text-lg m-0 text-err">Barcha ma'lumotlarni tozalash</h3>
+        <p class="text-sm text-muted m-0">Barcha hamyonlar, tranzaksiyalar, qarzlar, jamg'arma va PIN o'chirilib, ilova 0 UZS toza holatga o'tadi. Davom etasizmi?</p>
+        <div class="row-end">
+          <button type="button" class="btn" data-action="close-modal">Bekor</button>
+          <button type="button" class="btn btn-danger" data-action="confirm-wipe-now">Barcha ma'lumotlarni tozalash</button>
+        </div>
+      </div>
     `;
   }
 
@@ -925,6 +927,16 @@ document.addEventListener('click', async (e) => {
       state.modal = { kind: 'debt_pay', payload: { id: actBtn.getAttribute('data-id') } }; render();
     } else if (action === 'close-modal') {
       state.modal = null; render();
+    } else if (action === 'confirm-wipe-now') {
+      await store.wipeAllData({ confirmToken: 'DELETE_ALL_DATA' });
+      state.prefs = saveUiPrefs({ activeAccountId: 'acc_personal', pinState: null });
+      state.pinLock = new PinLockManager(null);
+      state.importDraft = null;
+      state.modal = null;
+      state.activeTab = 'dashboard';
+      await initializeCleanWorkspace();
+      await refreshState();
+      showToast("Barcha ma'lumotlar tozalandi (0 UZS toza holat)");
     } else if (action === 'void-tx') {
       await engine.voidTransaction(state.prefs.activeAccountId, actBtn.getAttribute('data-id'), 'Foydalanuvchi bekor qildi');
       await refreshState(); showToast('Tranzaksiya xavfsiz bekor qilindi');
@@ -1085,17 +1097,6 @@ document.addEventListener('submit', async (e) => {
       state.prefs = saveUiPrefs({ pinState: state.pinLock.exportState() });
       if (!res.ok) showToast(`Noto'g'ri PIN (${res.remainingAttempts} urinish qoldi)`);
       else render();
-    } else if (e.target.id === 'wipe-confirm-form') {
-      const token = String(fd.get('confirmToken') || '').trim().toUpperCase();
-      await store.wipeAllData({ confirmToken: token });
-      state.prefs = saveUiPrefs({ activeAccountId: 'acc_personal', pinState: null });
-      state.pinLock = new PinLockManager(null);
-      state.importDraft = null;
-      state.modal = null;
-      state.activeTab = 'dashboard';
-      await initializeCleanWorkspace();
-      await refreshState();
-      showToast("Barcha ma'lumotlar tozalandi (0 UZS toza holat)");
     }
   } catch (err) {
     state.prefs = saveUiPrefs({ pinState: state.pinLock.exportState() });

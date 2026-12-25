@@ -2,227 +2,227 @@ TAP version 13
 # Subtest: A11y & Android static CSS invariants: >=44px touch targets, 100-200% scaling, reduced-motion, dvh soft-keyboard modal, money-wrap
 ok 1 - A11y & Android static CSS invariants: >=44px touch targets, 100-200% scaling, reduced-motion, dvh soft-keyboard modal, money-wrap
   ---
-  duration_ms: 2.209725
+  duration_ms: 2.748589
   ...
 # Subtest: Architecture boundary: src/ financial core has ZERO DOM or ui/ dependencies
 ok 2 - Architecture boundary: src/ financial core has ZERO DOM or ui/ dependencies
   ---
-  duration_ms: 5.345207
+  duration_ms: 7.58198
   ...
 # Subtest: True Offline: zero runtime CDN URLs in index.html, ui/, and src/
 ok 3 - True Offline: zero runtime CDN URLs in index.html, ui/, and src/
   ---
-  duration_ms: 1.914886
+  duration_ms: 3.896607
   ...
 # Subtest: Security CSP: index.html enforces strict CSP without unsafe-inline and with connect-src none
 ok 4 - Security CSP: index.html enforces strict CSP without unsafe-inline and with connect-src none
   ---
-  duration_ms: 0.40411
+  duration_ms: 0.699311
   ...
 # Subtest: Service Worker: every pre-cached APP_SHELL_ASSETS file exists on disk and anti-cache-poisoning guard is present
 ok 5 - Service Worker: every pre-cached APP_SHELL_ASSETS file exists on disk and anti-cache-poisoning guard is present
   ---
-  duration_ms: 1.197189
+  duration_ms: 1.995858
   ...
 # Subtest: Strict CSP zero-inline-style compliance: index.html and ui/app.js contain ZERO style="..." attributes
 ok 6 - Strict CSP zero-inline-style compliance: index.html and ui/app.js contain ZERO style="..." attributes
   ---
-  duration_ms: 0.80168
+  duration_ms: 1.185286
   ...
 # Subtest: Capacitor Android APK builder configuration is valid and offline-ready
 ok 7 - Capacitor Android APK builder configuration is valid and offline-ready
   ---
-  duration_ms: 0.333797
+  duration_ms: 0.523968
   ...
 # Subtest: BigInt arithmetic avoids IEEE-754 float drift for USD/UZS
 ok 8 - BigInt arithmetic avoids IEEE-754 float drift for USD/UZS
   ---
-  duration_ms: 1.889716
+  duration_ms: 2.070838
   ...
 # Subtest: Rejects zero, negative, NaN, Infinity, malformed strings, and fractional UZS
 ok 9 - Rejects zero, negative, NaN, Infinity, malformed strings, and fractional UZS
   ---
-  duration_ms: 0.660895
+  duration_ms: 0.799307
   ...
 # Subtest: Overflow protection blocks amounts above MAX_SAFE_MINOR
 ok 10 - Overflow protection blocks amounts above MAX_SAFE_MINOR
   ---
-  duration_ms: 0.313666
+  duration_ms: 0.319872
   ...
 # Subtest: Safe integer floor division for daily budget
 ok 11 - Safe integer floor division for daily budget
   ---
-  duration_ms: 0.371346
+  duration_ms: 0.383458
   ...
 # Subtest: Civil date consistency across UTC midnight boundary in Asia/Tashkent (UTC+5)
 ok 12 - Civil date consistency across UTC midnight boundary in Asia/Tashkent (UTC+5)
   ---
-  duration_ms: 12.113911
+  duration_ms: 15.597772
   ...
 # Subtest: Backup hardening rejects oversized backup files (> maxBytes)
 ok 13 - Backup hardening rejects oversized backup files (> maxBytes)
   ---
-  duration_ms: 12.280385
+  duration_ms: 12.989268
   ...
 # Subtest: Backup hardening rejects invalid civil dates (e.g., 2026-02-29) even with valid SHA-256
 ok 14 - Backup hardening rejects invalid civil dates (e.g., 2026-02-29) even with valid SHA-256
   ---
-  duration_ms: 2.56924
+  duration_ms: 2.535858
   ...
 # Subtest: Backup hardening rejects duplicate primary IDs and broken referential integrity
 ok 15 - Backup hardening rejects duplicate primary IDs and broken referential integrity
   ---
-  duration_ms: 3.312699
+  duration_ms: 3.564582
   ...
 # Subtest: Backup hardening rejects overflow/non-positive monetary amounts and unsupported schema versions
 ok 16 - Backup hardening rejects overflow/non-positive monetary amounts and unsupported schema versions
   ---
-  duration_ms: 2.017684
+  duration_ms: 1.833478
   ...
 # Subtest: Transactional restore captures pre-restore snapshot and rolls back completely on write failure
 ok 17 - Transactional restore captures pre-restore snapshot and rolls back completely on write failure
   ---
-  duration_ms: 2.207201
+  duration_ms: 2.19799
   ...
 # Subtest: Property-based invariant: conservation of money across 120 randomized multi-wallet operations
 ok 18 - Property-based invariant: conservation of money across 120 randomized multi-wallet operations
   ---
-  duration_ms: 123.630016
+  duration_ms: 142.475945
   ...
 # Subtest: Recurring transaction idempotency prevents double-posting for the same billing cycle
 ok 19 - Recurring transaction idempotency prevents double-posting for the same billing cycle
   ---
-  duration_ms: 1.04483
+  duration_ms: 1.205483
   ...
 # Subtest: Storage QuotaExceededError triggers full atomic rollback with zero balance drift
 ok 20 - Storage QuotaExceededError triggers full atomic rollback with zero balance drift
   ---
-  duration_ms: 1.36552
+  duration_ms: 1.691392
   ...
 # Subtest: Export -> Import CSV round-trip preserves exact BigInt minor amounts and civil dates
 ok 21 - Export -> Import CSV round-trip preserves exact BigInt minor amounts and civil dates
   ---
-  duration_ms: 7.006183
+  duration_ms: 6.84932
   ...
 # Subtest: Maximum safe monetary value formats cleanly without precision loss or scientific notation
 ok 22 - Maximum safe monetary value formats cleanly without precision loss or scientific notation
   ---
-  duration_ms: 0.337542
+  duration_ms: 0.419937
   ...
 # Subtest: Inter-wallet transfer updates both wallets atomically and is NOT counted as income/expense
 ok 23 - Inter-wallet transfer updates both wallets atomically and is NOT counted as income/expense
   ---
-  duration_ms: 4.761858
+  duration_ms: 4.92722
   ...
 # Subtest: Safe edit and safe void preserve exact balances and audit history
 ok 24 - Safe edit and safe void preserve exact balances and audit history
   ---
-  duration_ms: 2.345494
+  duration_ms: 2.318
   ...
 # Subtest: Duplicate detection and idempotency keys work deterministically
 ok 25 - Duplicate detection and idempotency keys work deterministically
   ---
-  duration_ms: 1.747067
+  duration_ms: 1.828696
   ...
 # Subtest: Storage write failure triggers full atomic rollback (no partial balance mutation)
 ok 26 - Storage write failure triggers full atomic rollback (no partial balance mutation)
   ---
-  duration_ms: 2.430707
+  duration_ms: 2.725835
   ...
 # Subtest: Concurrent writes serialize cleanly under LockManager with zero lost updates
 ok 27 - Concurrent writes serialize cleanly under LockManager with zero lost updates
   ---
-  duration_ms: 9.395081
+  duration_ms: 10.026614
   ...
 # Subtest: Account isolation blocks cross-account wallet access and reconciliation creates explicit audit entry
 ok 28 - Account isolation blocks cross-account wallet access and reconciliation creates explicit audit entry
   ---
-  duration_ms: 6.423329
+  duration_ms: 6.739513
   ...
 # Subtest: Uzbekistan merchant categorization recognizes local brands deterministically
 ok 29 - Uzbekistan merchant categorization recognizes local brands deterministically
   ---
-  duration_ms: 2.190868
+  duration_ms: 2.65494
   ...
 # Subtest: Over-limit expense triggers warning but NEVER blocks saving the real expense
 ok 30 - Over-limit expense triggers warning but NEVER blocks saving the real expense
   ---
-  duration_ms: 3.811596
+  duration_ms: 4.993825
   ...
 # Subtest: Debt partial payments track history and block overpayment
 ok 31 - Debt partial payments track history and block overpayment
   ---
-  duration_ms: 1.042604
+  duration_ms: 1.291564
   ...
 # Subtest: Financial Health Score returns N/A on insufficient data and never mixes Opportunity Cost with real balance
 ok 32 - Financial Health Score returns N/A on insufficient data and never mixes Opportunity Cost with real balance
   ---
-  duration_ms: 0.388554
+  duration_ms: 0.559457
   ...
 # Subtest: 8-stage CSV import pipeline detects duplicates, requires confirmation, and commits atomically
 ok 33 - 8-stage CSV import pipeline detects duplicates, requires confirmation, and commits atomically
   ---
-  duration_ms: 2.68656
+  duration_ms: 3.354451
   ...
 # Subtest: CSV Formula Injection defense neutralizes =, +, -, @, and leading tab payloads
 ok 34 - CSV Formula Injection defense neutralizes =, +, -, @, and leading tab payloads
   ---
-  duration_ms: 1.436307
+  duration_ms: 1.517201
   ...
 # Subtest: XSS escaping neutralizes script tags, img onerror, and quote breakouts
 ok 35 - XSS escaping neutralizes script tags, img onerror, and quote breakouts
   ---
-  duration_ms: 0.175271
+  duration_ms: 0.167965
   ...
 # Subtest: PIN lock resists bypass attempts and preserves lockout state across re-instantiation
 ok 36 - PIN lock resists bypass attempts and preserves lockout state across re-instantiation
   ---
-  duration_ms: 9.540124
+  duration_ms: 9.419847
   ...
 # Subtest: Destructive wipe blocks execution without explicit DELETE_ALL_DATA token
 ok 37 - Destructive wipe blocks execution without explicit DELETE_ALL_DATA token
   ---
-  duration_ms: 1.073428
+  duration_ms: 1.136813
   ...
 # Subtest: CSV import rejects files containing prohibited CVV/OTP/16-digit PAN secrets
 ok 38 - CSV import rejects files containing prohibited CVV/OTP/16-digit PAN secrets
   ---
-  duration_ms: 0.562244
+  duration_ms: 0.676741
   ...
 # Subtest: Destructive wipe persists lastWipedAt and ui/app.js never re-seeds demo data after reset
 ok 39 - Destructive wipe persists lastWipedAt and ui/app.js never re-seeds demo data after reset
   ---
-  duration_ms: 15.863436
+  duration_ms: 15.884522
   ...
 # Subtest: PIN lock enforces rate limiting and progressive lockout after 5 wrong attempts
 ok 40 - PIN lock enforces rate limiting and progressive lockout after 5 wrong attempts
   ---
-  duration_ms: 10.246225
+  duration_ms: 10.732273
   ...
 # Subtest: Prohibited bank secrets detector and XSS sanitizer work strictly
 ok 41 - Prohibited bank secrets detector and XSS sanitizer work strictly
   ---
-  duration_ms: 0.753583
+  duration_ms: 0.814413
   ...
 # Subtest: Localization covers UZ/RU/EN and Cloud Sync is disabled by default (Guest/Local-first)
 ok 42 - Localization covers UZ/RU/EN and Cloud Sync is disabled by default (Guest/Local-first)
   ---
-  duration_ms: 0.289288
+  duration_ms: 0.281293
   ...
 # Subtest: Crash recovery safely marks PENDING journal entries RECOVERED_ABORTED without wiping ledger
 ok 43 - Crash recovery safely marks PENDING journal entries RECOVERED_ABORTED without wiping ledger
   ---
-  duration_ms: 2.020767
+  duration_ms: 1.824106
   ...
 # Subtest: SHA-256 verified backup export & transactional restore rejects tampered backups without touching live DB
 ok 44 - SHA-256 verified backup export & transactional restore rejects tampered backups without touching live DB
   ---
-  duration_ms: 12.321855
+  duration_ms: 11.83995
   ...
 # Subtest: Schema migration v1 -> v2 converts legacy float balances into BigInt minor strings safely
 ok 45 - Schema migration v1 -> v2 converts legacy float balances into BigInt minor strings safely
   ---
-  duration_ms: 11.990193
+  duration_ms: 11.448972
   ...
 1..45
 # tests 45
@@ -232,4 +232,4 @@ ok 45 - Schema migration v1 -> v2 converts legacy float balances into BigInt min
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 2338.668223
+# duration_ms 2428.759471

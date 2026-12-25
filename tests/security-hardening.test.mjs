@@ -100,10 +100,11 @@ test('Destructive wipe persists lastWipedAt and ui/app.js never re-seeds demo da
   assert.ok(wipedMeta && typeof wipedMeta.value === 'string', 'lastWipedAt meta marker must persist after wipe');
 
   const appJs = readFileSync(new URL('../ui/app.js', import.meta.url), 'utf8');
-  const wipeIdx = appJs.indexOf("e.target.id === 'wipe-confirm-form'");
-  const wipeHandler = appJs.slice(wipeIdx, appJs.indexOf('} catch (err)', wipeIdx));
-  assert.ok(!wipeHandler.includes('seedIfEmpty'), 'wipe-confirm-form must NOT call seedIfEmpty() after wipe');
-  assert.ok(wipeHandler.includes('initializeCleanWorkspace'), 'wipe-confirm-form must initialize a 0 UZS clean workspace');
-  assert.ok(wipeHandler.includes('.trim().toUpperCase()'), 'wipe-confirm-form must trim and normalize confirmToken for mobile keyboards');
+  const wipeIdx = appJs.indexOf("action === 'confirm-wipe-now'");
+  assert.ok(wipeIdx > 0, 'confirm-wipe-now button action must exist in ui/app.js');
+  const wipeHandler = appJs.slice(wipeIdx, appJs.indexOf("} else if (action === 'void-tx')", wipeIdx));
+  assert.ok(!wipeHandler.includes('seedIfEmpty'), 'confirm-wipe-now must NOT call seedIfEmpty() after wipe');
+  assert.ok(wipeHandler.includes('initializeCleanWorkspace'), 'confirm-wipe-now must initialize a 0 UZS clean workspace');
+  assert.ok(wipeHandler.includes("confirmToken: 'DELETE_ALL_DATA'"), 'confirm-wipe-now must pass explicit DELETE_ALL_DATA token to store.wipeAllData');
   assert.ok(appJs.includes("get('meta', 'lastWipedAt')"), 'seedIfEmpty must respect lastWipedAt so demo data does not return on restart');
 });
