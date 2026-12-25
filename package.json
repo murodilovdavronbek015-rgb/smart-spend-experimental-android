@@ -1,0 +1,20 @@
+{
+  "name": "smart-spend-experimental",
+  "version": "2.2.0",
+  "description": "SMART SPEND — Local-First, Privacy-First Personal Finance Platform (Experimental Build 3 + Capacitor Android)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "sync:www": "node scripts/sync-www.mjs",
+    "cap:sync": "npm run sync:www && npx cap sync android",
+    "serve": "python3 -m http.server 8080"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

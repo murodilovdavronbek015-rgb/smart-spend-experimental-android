@@ -1,0 +1,61 @@
+name: Build Smart Spend Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  test-and-build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run Financial Integrity & Security Test Suite (Quality Gate)
+        run: node --test tests/*.test.mjs
+
+      - name: Prepare Clean Offline Web Bundle (www/)
+        run: node scripts/sync-www.mjs
+
+      - name: Install Capacitor Dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Setup Java 17 (for Android Gradle)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Initialize Android Project via Capacitor
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Build Debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Compute APK SHA-256 Checksum
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk smart-spend-experimental-debug.apk
+          sha256sum smart-spend-experimental-debug.apk > smart-spend-apk.sha256.txt
+          cat smart-spend-apk.sha256.txt
+
+      - name: Upload Installable Android APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: smart-spend-android-apk
+          path: |
+            smart-spend-experimental-debug.apk
+            smart-spend-apk.sha256.txt
+          retention-days: 30

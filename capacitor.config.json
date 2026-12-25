@@ -1,0 +1,15 @@
+{
+  "appId": "uz.smartspend.experimental",
+  "appName": "Smart Spend",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

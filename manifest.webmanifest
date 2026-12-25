@@ -1,0 +1,21 @@
+{
+  "name": "SMART SPEND — Intelligent Personal Finance Platform",
+  "short_name": "Smart Spend",
+  "description": "Local-first, privacy-first personal finance platform tailored for Uzbekistan (UZS, Humo, Uzcard, Budgets, Savings, Debts).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B1120",
+  "theme_color": "#059669",
+  "lang": "uz",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    {
+      "src": "./ui/assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
