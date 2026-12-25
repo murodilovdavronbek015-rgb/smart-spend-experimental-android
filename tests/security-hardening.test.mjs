@@ -82,3 +82,28 @@ test('CSV import rejects files containing prohibited CVV/OTP/16-digit PAN secret
     ValidationError
   );
 });
+
+test('Destructive wipe persists lastWipedAt and ui/app.js never re-seeds demo data after reset', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { AtomicLedgerEngine } = await import('../src/finance/atomic-engine.mjs');
+  const store = new FinancialStore(new InMemoryTransactionalAdapter());
+  await store.init();
+  const engine = new AtomicLedgerEngine(store);
+  await engine.ensureAccount('acc_1', 'Personal', 'UZS');
+  await engine.createWallet('acc_1', { name: 'Cash', type: 'cash', initialBalance: '50000' });
+
+  await store.wipeAllData({ confirmToken: 'DELETE_ALL_DATA' });
+
+  assert.equal((await store.adapter.getAll('wallets')).length, 0);
+  assert.equal((await store.adapter.getAll('transactions')).length, 0);
+  const wipedMeta = await store.adapter.get('meta', 'lastWipedAt');
+  assert.ok(wipedMeta && typeof wipedMeta.value === 'string', 'lastWipedAt meta marker must persist after wipe');
+
+  const appJs = readFileSync(new URL('../ui/app.js', import.meta.url), 'utf8');
+  const wipeIdx = appJs.indexOf("e.target.id === 'wipe-confirm-form'");
+  const wipeHandler = appJs.slice(wipeIdx, appJs.indexOf('} catch (err)', wipeIdx));
+  assert.ok(!wipeHandler.includes('seedIfEmpty'), 'wipe-confirm-form must NOT call seedIfEmpty() after wipe');
+  assert.ok(wipeHandler.includes('initializeCleanWorkspace'), 'wipe-confirm-form must initialize a 0 UZS clean workspace');
+  assert.ok(wipeHandler.includes('.trim().toUpperCase()'), 'wipe-confirm-form must trim and normalize confirmToken for mobile keyboards');
+  assert.ok(appJs.includes("get('meta', 'lastWipedAt')"), 'seedIfEmpty must respect lastWipedAt so demo data does not return on restart');
+});

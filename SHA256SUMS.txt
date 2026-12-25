@@ -8,7 +8,7 @@ a7205f7c2b6e828edc30a92e076e68e5e5201e2a7467b821ea0156dfef5d30e0  ./docs/ARCHITE
 98bbdd9da19dd08fd2cd7f155fae7553ec7c5a3f38e733fd70f2861130d6cc25  ./docs/KNOWN_LIMITATIONS.md
 51da3f0853cddb810b19d058970b84eca5af47a5651ab34f3b1645515447556a  ./docs/OPEN_DEFECTS.md
 6281be47cac80de2a279a0c72896c881f9a1dfd7bc4554a3df5f6615c54e609c  ./docs/PHYSICAL_TESTING_GUIDE.md
-30525b0e2f372626f2c2bb07b846f69d63772fed4c343b3eebf5b26d55d076f9  ./docs/RAW_TEST_LOGS.txt
+32c95ed32a322248ff0d4cdd14721876cb6dc81defcae7f44e8fe5a45a2c9ea0  ./docs/RAW_TEST_LOGS.txt
 a4c6a1ebb69ef64824436ef541e8e375cb318ddc0f56e5b930c3a3704009258a  ./docs/RELEASE_READINESS.md
 53f62c2aadfcf5f3b895f0e0996b9be8b7eaf11f8bee0ab6b2e627aa978b0152  ./docs/SECURITY_ASSESSMENT.md
 c5f3aa3bff886e3eac47a2bc515a1d21c1786f300a35dab7c9bfdb7658af4b9f  ./docs/SECURITY_REPORT.md
@@ -47,10 +47,10 @@ c03588302966a0ed933a8f890d14b2a088688efa644c31c5f06e52764b97b260  ./tests/backup
 2f4e03965004c183ca9308ffe7156979c31d54b3b47b7bf98f6677eb4b400c2a  ./tests/import-export-roundtrip.test.mjs
 24b97dc65d2809251cfe81f6f408b64d805111a08c433328c4359e1b4b51f0d5  ./tests/integrity.test.mjs
 4f3ced7f3ac8dde29da4c6caeaa4e4c9b57f69b65594c1e563086c6d58f1605e  ./tests/intelligence-import.test.mjs
-fba9e9b53a4132aea14d87becdb0aeebd773333fe8e86bf190eac3038b290489  ./tests/security-hardening.test.mjs
+90b4ba027be923ec72b63d4f3b2bfe48e274435a6cdbb26c4ae68e2c46df9730  ./tests/security-hardening.test.mjs
 9abefd2cd00fe94c4c17961e3a82f2d64b1680c2a0250661d8974d97b8239a61  ./tests/security-i18n.test.mjs
 2f4f68afb12fd5a240178be518c726f4662fcb01dfbd401de154155c662607e0  ./tests/storage-recovery.test.mjs
-63e0b3dfb7a5784fabec11404599691eab023993d7baac27d2d45a6869a212eb  ./ui/app.js
+07d977a8ed2886f9b186adf73736b5804aeb09a62b62e1598f96fd99058c3611  ./ui/app.js
 231b96a203d6b90a71f78dddcdbaa6a62dd82e81f5aa9f846bbadebeb6b4c05b  ./ui/assets/icon.svg
 aed701b8ea58e55ce4dc7533c9d28999af62a15d917016be962ae7c070c9d293  ./ui/components/charts.mjs
 86a0e414b13e1cacc350f0f909bc10f77695b236a8364d1e2dcf63e2062c0f96  ./ui/styles/main.css

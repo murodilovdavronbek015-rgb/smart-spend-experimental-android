@@ -112,12 +112,35 @@ function accentClass(type) {
   return map[type] || 'accent-custom';
 }
 
-async function seedIfEmpty() {
-  const accountId = state.prefs.activeAccountId;
+async function initializeCleanWorkspace() {
+  const accountId = state.prefs.activeAccountId || 'acc_personal';
+  await engine.ensureAccount(accountId, 'Shaxsiy hisob (Asosiy)', state.prefs.currency);
+  const existingWallets = await engine.getWallets(accountId);
+  if (existingWallets.length === 0) {
+    await engine.createWallet(accountId, { name: 'Naqd pul', type: 'cash', initialBalance: '0' });
+  }
+  const allBudgets = await store.adapter.getAll('budgets');
+  if (!allBudgets.some((b) => b.accountId === accountId)) {
+    await store.adapter.runAtomic(['budgets'], (tx) => {
+      tx.put('budgets', createDefaultBudgetConfig(accountId, state.prefs.currency));
+    });
+  }
+}
+
+async function seedIfEmpty({ forceDemo = false } = {}) {
+  const accountId = state.prefs.activeAccountId || 'acc_personal';
+  const wipedMeta = await store.adapter.get('meta', 'lastWipedAt');
+  const seededMeta = await store.adapter.get('meta', 'initialSeedCompleted');
+
+  if (!forceDemo && (wipedMeta || seededMeta)) {
+    await initializeCleanWorkspace();
+    return;
+  }
+
   await engine.ensureAccount(accountId, 'Shaxsiy hisob (Asosiy)', state.prefs.currency);
   await engine.ensureAccount('acc_business', 'Loyiha / Frilans hisobi', state.prefs.currency);
   const existingWallets = await engine.getWallets(accountId);
-  if (existingWallets.length > 0) return;
+  if (!forceDemo && existingWallets.length > 0) return;
 
   const wCash = await engine.createWallet(accountId, { name: 'Naqd pul', type: 'cash', initialBalance: '185000' });
   const wHumo = await engine.createWallet(accountId, { name: 'Humo (Agrobank)', type: 'humo', initialBalance: '640000' });
@@ -145,6 +168,9 @@ async function seedIfEmpty() {
     tx.put('debts', createDebtRecord(accountId, { direction: 'nasiya', counterparty: 'Uzum Nasiya', principalAmount: '360000', dueDate: nextWeek, note: 'Quloqchin (3 oy)' }, state.prefs.currency));
     tx.put('recurring', createRecurringRecord(accountId, { title: 'Beeline Mobil Internet', type: 'expense', category: 'utilities', amount: '45000', frequency: 'monthly', nextDueDate: nextWeek, walletId: wUzcard.id }, state.prefs.currency));
     tx.put('recurring', createRecurringRecord(accountId, { title: 'ADU Stipendiya', type: 'income', category: 'stipend', amount: '517880', frequency: 'monthly', nextDueDate: addDays(today, 12), walletId: wHumo.id }, state.prefs.currency));
+  });
+  await store.adapter.runAtomic(['meta'], (tx) => {
+    tx.put('meta', { key: 'initialSeedCompleted', value: new Date().toISOString() });
   });
 }
 
@@ -802,10 +828,10 @@ function renderModal() {
   } else if (kind === 'wipe_confirm') {
     body = `
       <form id="wipe-confirm-form" class="stack-sm">
-        <h3 class="text-lg m-0 text-err">Barcha ma'lumotlarni o'chirish</h3>
-        <p class="text-xs text-muted m-0">Tasdiqlash uchun aynan <code>DELETE_ALL_DATA</code> deb yozing.</p>
-        <input class="input" name="confirmToken" placeholder="DELETE_ALL_DATA" required />
-        <div class="row-end"><button type="button" class="btn" data-action="close-modal">Bekor</button><button type="submit" class="btn btn-danger">O'chirish</button></div>
+        <h3 class="text-lg m-0 text-err">Barcha ma'lumotlarni tozalash (Sbros)</h3>
+        <p class="text-xs text-muted m-0">Barcha hamyonlar, tranzaksiyalar, qarzlar, jamg'arma va PIN o'chirilib, ilova 0 UZS toza holatga o'tadi. Tasdiqlash uchun <code>DELETE_ALL_DATA</code> deb yozing.</p>
+        <input class="input" name="confirmToken" placeholder="DELETE_ALL_DATA" autocomplete="off" autocapitalize="characters" spellcheck="false" required />
+        <div class="row-end"><button type="button" class="btn" data-action="close-modal">Bekor</button><button type="submit" class="btn btn-danger">Tozalash</button></div>
       </form>
     `;
   }
@@ -1060,8 +1086,16 @@ document.addEventListener('submit', async (e) => {
       if (!res.ok) showToast(`Noto'g'ri PIN (${res.remainingAttempts} urinish qoldi)`);
       else render();
     } else if (e.target.id === 'wipe-confirm-form') {
-      await store.wipeAllData({ confirmToken: String(fd.get('confirmToken')) });
-      state.modal = null; await seedIfEmpty(); await refreshState(); showToast('Barcha ma\'lumotlar tozalandi');
+      const token = String(fd.get('confirmToken') || '').trim().toUpperCase();
+      await store.wipeAllData({ confirmToken: token });
+      state.prefs = saveUiPrefs({ activeAccountId: 'acc_personal', pinState: null });
+      state.pinLock = new PinLockManager(null);
+      state.importDraft = null;
+      state.modal = null;
+      state.activeTab = 'dashboard';
+      await initializeCleanWorkspace();
+      await refreshState();
+      showToast("Barcha ma'lumotlar tozalandi (0 UZS toza holat)");
     }
   } catch (err) {
     state.prefs = saveUiPrefs({ pinState: state.pinLock.exportState() });
